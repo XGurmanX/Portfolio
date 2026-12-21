@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home Lab Infrastructure • Gurman Pannu</title>
+<link rel="stylesheet" href="/assets/common/base.css?v=2026-02-19-1">
+<link rel="stylesheet" href="/projects/detail.css?v=2026-06-04-1">
+<link rel="stylesheet" href="/projects/homelab/style.css">
+</head>
+<body>
+<header class="site-header" data-include="header"></header>
+
+<main>
+  <section class="hero project-detail">
+    <div class="project-hero">
+      <p class="label">Infrastructure</p>
+      <h1>Home Lab Infrastructure</h1>
+      <p class="subtitle">
+        A self-hosted environment built on Proxmox VE across two physical nodes,
+        running virtualized services for media, development, DNS, monitoring,
+        and network management — all behind a segmented VLAN architecture.
+      </p>
+      <div class="project-meta">
+        <div class="meta-item"><strong>Hypervisor:</strong> Proxmox VE (2-node cluster)</div>
+        <div class="meta-item"><strong>Networking:</strong> TP-Link Omada, 3 VLANs</div>
+        <div class="meta-item"><strong>Storage:</strong> 24 TB RAID 5 NAS</div>
+        <div class="meta-item"><strong>Remote access:</strong> Tailscale + Cloudflare Tunnel</div>
+      </div>
+    </div>
+     
+    <div class="lab-wrap" id="labWrap">
+      <div class="lab-breadcrumb" id="breadcrumb"></div>
+      <div class="lab-view" id="labView"></div>
+      <div class="lab-legend">
+        <span><span class="legend-dot" style="background:#4db8aa"></span> Server</span>
+        <span><span class="legend-dot" style="background:#5b8abf"></span> Container / Network</span>
+        <span><span class="legend-dot" style="background:#c4a35a"></span> Storage / VM</span>
+        <span><span class="legend-dot" style="background:#8b7abf"></span> Remote access</span>
+      </div>
+    </div>
+
+    <div class="detail-grid" style="margin-top: 1.5rem;">
+      <article class="card detail-section">
+        <h2>What It Shows</h2>
+        <ul>
+          <li>Practical VLAN segmentation across management, services, and secondary services.</li>
+          <li>Hands-on experience with Proxmox clustering, LXC containers, and VMs.</li>
+          <li>End-to-end service management: DNS, reverse proxy, monitoring, media, and backups.</li>
+          <li>Remote access design with Tailscale subnet routing and Cloudflare Tunnels.</li>
+        </ul>
+      </article>
+      <article class="card detail-section">
+        <h2>Key Skills</h2>
+        <ul>
+          <li>Linux systems administration and containerization with Docker.</li>
+          <li>Network architecture: VLANs, DHCP, internal DNS with Pi-hole, and reverse proxying.</li>
+          <li>Storage management: RAID 5 NAS with OpenMediaVault, NFS and SMB.</li>
+          <li>Infrastructure monitoring with Uptime Kuma and Pulse.</li>
+          <li>Workflow automation with n8n and CI/CD through Coolify.</li>
+        </ul>
+      </article>
+      <article class="card detail-section">
+        <h2>Architecture Decisions</h2>
+        <ul>
+          <li>Separated the homelab onto its own router and subnet, independent from the household network.</li>
+          <li>Split services across two physical nodes to distribute workloads and provide DNS redundancy.</li>
+          <li>Used Nebula Sync for automatic Pi-hole replication rather than manual dual configuration.</li>
+          <li>Chose OpenMediaVault over TrueNAS due to hardware constraints, with a migration path planned.</li>
+        </ul>
+      </article>
+      <article class="card detail-section">
+        <h2>What's Next</h2>
+        <ul>
+          <li>Migrate development services to the ThinkPad to free resources on the primary server.</li>
+          <li>Expand monitoring coverage across both Proxmox nodes.</li>
+          <li>Harden service exposure and tighten access controls.</li>
+          <li>Upgrade NAS hardware to revisit TrueNAS SCALE.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="project-nav">
+      <a class="btn primary" href="/projects">Back to Projects</a>
+      <a class="btn ghost" href="/">Back to Home</a>
+    </div>
+  </section>
+</main>
+
+<footer data-include="footer"></footer>
+<script src="/assets/common/include.js?v=2026-02-19-1"></script>
+<script src="/projects/homelab/homelab.js"></script>
+</body>
+</html>
